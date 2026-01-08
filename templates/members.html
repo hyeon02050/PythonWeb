@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="members-container">
+    <h2>📋 동아리 부원 명단</h2>
+    <p>현재 활동 중인 핵심 멤버들입니다.</p>
+
+    <table class="member-table">
+        <thead>
+            <tr>
+                <th>이름</th>
+                <th>직책</th>
+                <th>전공</th>
+                <th>이메일</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for member in members %}
+            <tr>
+                <td>{{ member.name }}</td>
+                <td>
+                    {% if member.role == '회장' %}
+                        <span style="color: red; font-weight: bold;">👑 {{ member.role }}</span>
+                    {% else %}
+                        {{ member.role }}
+                    {% endif %}
+                </td>
+                <td>{{ member.major }}</td>
+                <td><a href="mailto:{{ member.email }}">{{ member.email }}</a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+    </table>
+</div>
+{% endblock %}

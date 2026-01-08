@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>CS CLUB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="/">CS CLUB</a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/">홈</a></li>
+                <li><a href="/about">동아리 소개</a></li> <li><a href="#">활동 갤러리</a></li>
+                <li><a href="/login">로그인</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer style="text-align: center; padding: 20px; color: grey;">
+        <p>&copy; 2026 CS Club. All rights reserved.</p>
+    </footer>
+</body>
+</html>
